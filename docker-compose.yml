@@ -1,0 +1,55 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    container_name: geosync-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-geosync}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-geosync_secure_password_2026}
+      POSTGRES_DB: ${POSTGRES_DB:-geosync}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U geosync -d geosync"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: geosync-backend
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-geosync}:${POSTGRES_PASSWORD:-geosync_secure_password_2026}@db:5432/${POSTGRES_DB:-geosync}
+      SECRET_KEY: ${SECRET_KEY:-geosync-super-secret-key-change-in-production-2026-secure}
+      ENVIRONMENT: production
+      DEBUG: "false"
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - storage_data:/app/storage
+      - ./data/sample:/app/data/sample
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: geosync-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  storage_data:

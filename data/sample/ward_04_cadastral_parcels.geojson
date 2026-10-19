@@ -1,0 +1,1206 @@
+{
+  "type": "FeatureCollection",
+  "name": "Ward 04 Synthetic Cadastral Layer",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "feat-cad-001",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              72.875,
+              19.074
+            ],
+            [
+              72.87568,
+              19.074
+            ],
+            [
+              72.87568,
+              19.07468
+            ],
+            [
+              72.875,
+              19.07468
+            ],
+            [
+              72.875,
+              19.074
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "parcel_id": "W04-P001",
+        "ward": "Ward-04",
+        "label": "Plot 01, Block A",
+        "use_type": "Commercial",
+        "area_sqm": 5386.9,
+        "survey_status": "verified_cadastral",
+        "source": "Synthetic Urban Cadastre (Demo Data)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "feat-cad-002",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              72.8758,
+              19.074
+            ],
+            [
+              72.87648,
+              19.074
+            ],
+            [
+              72.87648,
+              19.07468
+            ],
+            [
+              72.8758,
+              19.07468
+            ],
+            [
+              72.8758,
+              19.074
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "parcel_id": "W04-P002",
+        "ward": "Ward-04",
+        "label": "Plot 02, Block A",
+        "use_type": "Mixed",
+        "area_sqm": 5386.9,
+        "survey_status": "verified_cadastral",
+        "source": "Synthetic Urban Cadastre (Demo Data)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "feat-cad-003",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              72.8766,
+              19.074
+            ],
+            [
+              72.87728,
+              19.074
+            ],
+            [
+              72.87728,
+              19.07468
+            ],
+            [
+              72.8766,
+              19.07468
+            ],
+            [
+              72.8766,
+              19.074
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "parcel_id": "W04-P003",
+        "ward": "Ward-04",
+        "label": "Plot 03, Block A",
+        "use_type": "Civic/Public",
+        "area_sqm": 5386.9,
+        "survey_status": "verified_cadastral",
+        "source": "Synthetic Urban Cadastre (Demo Data)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "feat-cad-004",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              72.8774,
+              19.074
+            ],
+            [
+              72.87808,
+              19.074
+            ],
+            [
+              72.87808,
+              19.07468
+            ],
+            [
+              72.8774,
+              19.07468
+            ],
+            [
+              72.8774,
+              19.074
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "parcel_id": "W04-P004",
+        "ward": "Ward-04",
+        "label": "Plot 04, Block A",
+        "use_type": "Residential",
+        "area_sqm": 5386.9,
+        "survey_status": "verified_cadastral",
+        "source": "Synthetic Urban Cadastre (Demo Data)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "feat-cad-005",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              72.8782,
+              19.074
+            ],
+            [
+              72.87888000000001,
+              19.074
+            ],
+            [
+              72.87888000000001,
+              19.07468
+            ],
+            [
+              72.8782,
+              19.07468
+            ],
+            [
+              72.8782,
+              19.074
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "parcel_id": "W04-P005",
+        "ward": "Ward-04",
+        "label": "Plot 05, Block A",
+        "use_type": "Residential",
+        "area_sqm": 5386.9,
+        "survey_status": "verified_cadastral",
+        "source": "Synthetic Urban Cadastre (Demo Data)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "feat-cad-006",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              72.879,
+              19.074
+            ],
+            [
+              72.87968000000001,
+              19.074
+            ],
+            [
+              72.87968000000001,
+              19.07468
+            ],
+            [
+              72.879,
+              19.07468
+            ],
+            [
+              72.879,
+              19.074
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "parcel_id": "W04-P006",
+        "ward": "Ward-04",
+        "label": "Plot 06, Block A",
+        "use_type": "Commercial",
+        "area_sqm": 5386.9,
+        "survey_status": "verified_cadastral",
+        "source": "Synthetic Urban Cadastre (Demo Data)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "feat-cad-007",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              72.875,
+              19.074800000000003
+            ],
+            [
+              72.87568,
+              19.074800000000003
+            ],
+            [
+              72.87568,
+              19.075480000000002
+            ],
+            [
+              72.875,
+              19.075480000000002
+            ],
+            [
+              72.875,
+              19.074800000000003
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "parcel_id": "W04-P007",
+        "ward": "Ward-04",
+        "label": "Plot 07, Block B",
+        "use_type": "Mixed",
+        "area_sqm": 5386.9,
+        "survey_status": "verified_cadastral",
+        "source": "Synthetic Urban Cadastre (Demo Data)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "feat-cad-008",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              72.8758,
+              19.074800000000003
+            ],
+            [
+              72.87648,
+              19.074800000000003
+            ],
+            [
+              72.87648,
+              19.075480000000002
+            ],
+            [
+              72.8758,
+              19.075480000000002
+            ],
+            [
+              72.8758,
+              19.074800000000003
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "parcel_id": "W04-P008",
+        "ward": "Ward-04",
+        "label": "Plot 08, Block B",
+        "use_type": "Civic/Public",
+        "area_sqm": 5386.9,
+        "survey_status": "verified_cadastral",
+        "source": "Synthetic Urban Cadastre (Demo Data)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "feat-cad-009",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              72.8766,
+              19.074800000000003
+            ],
+            [
+              72.87728,
+              19.074800000000003
+            ],
+            [
+              72.87728,
+              19.075480000000002
+            ],
+            [
+              72.8766,
+              19.075480000000002
+            ],
+            [
+              72.8766,
+              19.074800000000003
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "parcel_id": "W04-P009",
+        "ward": "Ward-04",
+        "label": "Plot 09, Block B",
+        "use_type": "Residential",
+        "area_sqm": 5386.9,
+        "survey_status": "verified_cadastral",
+        "source": "Synthetic Urban Cadastre (Demo Data)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "feat-cad-010",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              72.8774,
+              19.074800000000003
+            ],
+            [
+              72.87808,
+              19.074800000000003
+            ],
+            [
+              72.87808,
+              19.075480000000002
+            ],
+            [
+              72.8774,
+              19.075480000000002
+            ],
+            [
+              72.8774,
+              19.074800000000003
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "parcel_id": "W04-P010",
+        "ward": "Ward-04",
+        "label": "Plot 10, Block B",
+        "use_type": "Residential",
+        "area_sqm": 5386.9,
+        "survey_status": "verified_cadastral",
+        "source": "Synthetic Urban Cadastre (Demo Data)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "feat-cad-011",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              72.8782,
+              19.074800000000003
+            ],
+            [
+              72.87888000000001,
+              19.074800000000003
+            ],
+            [
+              72.87888000000001,
+              19.075480000000002
+            ],
+            [
+              72.8782,
+              19.075480000000002
+            ],
+            [
+              72.8782,
+              19.074800000000003
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "parcel_id": "W04-P011",
+        "ward": "Ward-04",
+        "label": "Plot 11, Block B",
+        "use_type": "Commercial",
+        "area_sqm": 5386.9,
+        "survey_status": "verified_cadastral",
+        "source": "Synthetic Urban Cadastre (Demo Data)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "feat-cad-012",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              72.879,
+              19.074800000000003
+            ],
+            [
+              72.87968000000001,
+              19.074800000000003
+            ],
+            [
+              72.87968000000001,
+              19.075480000000002
+            ],
+            [
+              72.879,
+              19.075480000000002
+            ],
+            [
+              72.879,
+              19.074800000000003
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "parcel_id": "W04-P012",
+        "ward": "Ward-04",
+        "label": "Plot 12, Block B",
+        "use_type": "Mixed",
+        "area_sqm": 5386.9,
+        "survey_status": "verified_cadastral",
+        "source": "Synthetic Urban Cadastre (Demo Data)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "feat-cad-013",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              72.875,
+              19.0756
+            ],
+            [
+              72.87568,
+              19.0756
+            ],
+            [
+              72.87568,
+              19.07628
+            ],
+            [
+              72.875,
+              19.07628
+            ],
+            [
+              72.875,
+              19.0756
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "parcel_id": "W04-P013",
+        "ward": "Ward-04",
+        "label": "Plot 13, Block C",
+        "use_type": "Civic/Public",
+        "area_sqm": 5386.9,
+        "survey_status": "verified_cadastral",
+        "source": "Synthetic Urban Cadastre (Demo Data)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "feat-cad-014",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              72.8758,
+              19.0756
+            ],
+            [
+              72.87648,
+              19.0756
+            ],
+            [
+              72.87648,
+              19.07628
+            ],
+            [
+              72.8758,
+              19.07628
+            ],
+            [
+              72.8758,
+              19.0756
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "parcel_id": "W04-P014",
+        "ward": "Ward-04",
+        "label": "Plot 14, Block C",
+        "use_type": "Residential",
+        "area_sqm": 5386.9,
+        "survey_status": "verified_cadastral",
+        "source": "Synthetic Urban Cadastre (Demo Data)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "feat-cad-015",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              72.8766,
+              19.0756
+            ],
+            [
+              72.87728,
+              19.0756
+            ],
+            [
+              72.87728,
+              19.07628
+            ],
+            [
+              72.8766,
+              19.07628
+            ],
+            [
+              72.8766,
+              19.0756
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "parcel_id": "W04-P015",
+        "ward": "Ward-04",
+        "label": "Plot 15, Block C",
+        "use_type": "Residential",
+        "area_sqm": 5386.9,
+        "survey_status": "verified_cadastral",
+        "source": "Synthetic Urban Cadastre (Demo Data)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "feat-cad-016",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              72.8774,
+              19.0756
+            ],
+            [
+              72.87808,
+              19.0756
+            ],
+            [
+              72.87808,
+              19.07628
+            ],
+            [
+              72.8774,
+              19.07628
+            ],
+            [
+              72.8774,
+              19.0756
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "parcel_id": "W04-P016",
+        "ward": "Ward-04",
+        "label": "Plot 16, Block C",
+        "use_type": "Commercial",
+        "area_sqm": 5386.9,
+        "survey_status": "verified_cadastral",
+        "source": "Synthetic Urban Cadastre (Demo Data)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "feat-cad-017",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              72.8782,
+              19.0756
+            ],
+            [
+              72.87888000000001,
+              19.0756
+            ],
+            [
+              72.87888000000001,
+              19.07628
+            ],
+            [
+              72.8782,
+              19.07628
+            ],
+            [
+              72.8782,
+              19.0756
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "parcel_id": "W04-P017",
+        "ward": "Ward-04",
+        "label": "Plot 17, Block C",
+        "use_type": "Mixed",
+        "area_sqm": 5386.9,
+        "survey_status": "verified_cadastral",
+        "source": "Synthetic Urban Cadastre (Demo Data)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "feat-cad-018",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              72.879,
+              19.0756
+            ],
+            [
+              72.87968000000001,
+              19.0756
+            ],
+            [
+              72.87968000000001,
+              19.07628
+            ],
+            [
+              72.879,
+              19.07628
+            ],
+            [
+              72.879,
+              19.0756
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "parcel_id": "W04-P018",
+        "ward": "Ward-04",
+        "label": "Plot 18, Block C",
+        "use_type": "Civic/Public",
+        "area_sqm": 5386.9,
+        "survey_status": "verified_cadastral",
+        "source": "Synthetic Urban Cadastre (Demo Data)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "feat-cad-019",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              72.875,
+              19.076400000000003
+            ],
+            [
+              72.87568,
+              19.076400000000003
+            ],
+            [
+              72.87568,
+              19.077080000000002
+            ],
+            [
+              72.875,
+              19.077080000000002
+            ],
+            [
+              72.875,
+              19.076400000000003
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "parcel_id": "W04-P019",
+        "ward": "Ward-04",
+        "label": "Plot 19, Block D",
+        "use_type": "Residential",
+        "area_sqm": 5386.8,
+        "survey_status": "verified_cadastral",
+        "source": "Synthetic Urban Cadastre (Demo Data)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "feat-cad-020",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              72.8758,
+              19.076400000000003
+            ],
+            [
+              72.87648,
+              19.076400000000003
+            ],
+            [
+              72.87648,
+              19.077080000000002
+            ],
+            [
+              72.8758,
+              19.077080000000002
+            ],
+            [
+              72.8758,
+              19.076400000000003
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "parcel_id": "W04-P020",
+        "ward": "Ward-04",
+        "label": "Plot 20, Block D",
+        "use_type": "Residential",
+        "area_sqm": 5386.8,
+        "survey_status": "verified_cadastral",
+        "source": "Synthetic Urban Cadastre (Demo Data)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "feat-cad-021",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              72.8766,
+              19.076400000000003
+            ],
+            [
+              72.87728,
+              19.076400000000003
+            ],
+            [
+              72.87728,
+              19.077080000000002
+            ],
+            [
+              72.8766,
+              19.077080000000002
+            ],
+            [
+              72.8766,
+              19.076400000000003
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "parcel_id": "W04-P021",
+        "ward": "Ward-04",
+        "label": "Plot 21, Block D",
+        "use_type": "Commercial",
+        "area_sqm": 5386.8,
+        "survey_status": "verified_cadastral",
+        "source": "Synthetic Urban Cadastre (Demo Data)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "feat-cad-022",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              72.8774,
+              19.076400000000003
+            ],
+            [
+              72.87808,
+              19.076400000000003
+            ],
+            [
+              72.87808,
+              19.077080000000002
+            ],
+            [
+              72.8774,
+              19.077080000000002
+            ],
+            [
+              72.8774,
+              19.076400000000003
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "parcel_id": "W04-P022",
+        "ward": "Ward-04",
+        "label": "Plot 22, Block D",
+        "use_type": "Mixed",
+        "area_sqm": 5386.8,
+        "survey_status": "verified_cadastral",
+        "source": "Synthetic Urban Cadastre (Demo Data)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "feat-cad-023",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              72.8782,
+              19.076400000000003
+            ],
+            [
+              72.87888000000001,
+              19.076400000000003
+            ],
+            [
+              72.87888000000001,
+              19.077080000000002
+            ],
+            [
+              72.8782,
+              19.077080000000002
+            ],
+            [
+              72.8782,
+              19.076400000000003
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "parcel_id": "W04-P023",
+        "ward": "Ward-04",
+        "label": "Plot 23, Block D",
+        "use_type": "Civic/Public",
+        "area_sqm": 5386.8,
+        "survey_status": "verified_cadastral",
+        "source": "Synthetic Urban Cadastre (Demo Data)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "feat-cad-024",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              72.879,
+              19.076400000000003
+            ],
+            [
+              72.87968000000001,
+              19.076400000000003
+            ],
+            [
+              72.87968000000001,
+              19.077080000000002
+            ],
+            [
+              72.879,
+              19.077080000000002
+            ],
+            [
+              72.879,
+              19.076400000000003
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "parcel_id": "W04-P024",
+        "ward": "Ward-04",
+        "label": "Plot 24, Block D",
+        "use_type": "Residential",
+        "area_sqm": 5386.8,
+        "survey_status": "verified_cadastral",
+        "source": "Synthetic Urban Cadastre (Demo Data)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "feat-cad-025",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              72.875,
+              19.0772
+            ],
+            [
+              72.87568,
+              19.0772
+            ],
+            [
+              72.87568,
+              19.07788
+            ],
+            [
+              72.875,
+              19.07788
+            ],
+            [
+              72.875,
+              19.0772
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "parcel_id": "W04-P025",
+        "ward": "Ward-04",
+        "label": "Plot 25, Block E",
+        "use_type": "Residential",
+        "area_sqm": 5386.8,
+        "survey_status": "verified_cadastral",
+        "source": "Synthetic Urban Cadastre (Demo Data)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "feat-cad-026",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              72.8758,
+              19.0772
+            ],
+            [
+              72.87648,
+              19.0772
+            ],
+            [
+              72.87648,
+              19.07788
+            ],
+            [
+              72.8758,
+              19.07788
+            ],
+            [
+              72.8758,
+              19.0772
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "parcel_id": "W04-P026",
+        "ward": "Ward-04",
+        "label": "Plot 26, Block E",
+        "use_type": "Commercial",
+        "area_sqm": 5386.8,
+        "survey_status": "verified_cadastral",
+        "source": "Synthetic Urban Cadastre (Demo Data)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "feat-cad-027",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              72.8766,
+              19.0772
+            ],
+            [
+              72.87728,
+              19.0772
+            ],
+            [
+              72.87728,
+              19.07788
+            ],
+            [
+              72.8766,
+              19.07788
+            ],
+            [
+              72.8766,
+              19.0772
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "parcel_id": "W04-P027",
+        "ward": "Ward-04",
+        "label": "Plot 27, Block E",
+        "use_type": "Mixed",
+        "area_sqm": 5386.8,
+        "survey_status": "verified_cadastral",
+        "source": "Synthetic Urban Cadastre (Demo Data)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "feat-cad-028",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              72.8774,
+              19.0772
+            ],
+            [
+              72.87808,
+              19.0772
+            ],
+            [
+              72.87808,
+              19.07788
+            ],
+            [
+              72.8774,
+              19.07788
+            ],
+            [
+              72.8774,
+              19.0772
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "parcel_id": "W04-P028",
+        "ward": "Ward-04",
+        "label": "Plot 28, Block E",
+        "use_type": "Civic/Public",
+        "area_sqm": 5386.8,
+        "survey_status": "verified_cadastral",
+        "source": "Synthetic Urban Cadastre (Demo Data)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "feat-cad-029",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              72.8782,
+              19.0772
+            ],
+            [
+              72.87888000000001,
+              19.0772
+            ],
+            [
+              72.87888000000001,
+              19.07788
+            ],
+            [
+              72.8782,
+              19.07788
+            ],
+            [
+              72.8782,
+              19.0772
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "parcel_id": "W04-P029",
+        "ward": "Ward-04",
+        "label": "Plot 29, Block E",
+        "use_type": "Residential",
+        "area_sqm": 5386.8,
+        "survey_status": "verified_cadastral",
+        "source": "Synthetic Urban Cadastre (Demo Data)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "feat-cad-030",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              72.879,
+              19.0772
+            ],
+            [
+              72.87968000000001,
+              19.0772
+            ],
+            [
+              72.87968000000001,
+              19.07788
+            ],
+            [
+              72.879,
+              19.07788
+            ],
+            [
+              72.879,
+              19.0772
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "parcel_id": "W04-P030",
+        "ward": "Ward-04",
+        "label": "Plot 30, Block E",
+        "use_type": "Residential",
+        "area_sqm": 5386.8,
+        "survey_status": "verified_cadastral",
+        "source": "Synthetic Urban Cadastre (Demo Data)"
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "type": "FeatureCollection",
+  "name": "Ward 04 Conflicts Demo",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "feat-conflict-01",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              72.8752,
+              19.0742
+            ],
+            [
+              72.8759,
+              19.0742
+            ],
+            [
+              72.8759,
+              19.074900000000003
+            ],
+            [
+              72.8752,
+              19.074900000000003
+            ],
+            [
+              72.8752,
+              19.0742
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "parcel_id": "W04-CONFLICT-01",
+        "ward": "Ward-04",
+        "label": "Overlapping Survey Encroachment (Demo)",
+        "use_type": "Commercial",
+        "area_sqm": 99999.0
+      }
+    }
+  ]
+}

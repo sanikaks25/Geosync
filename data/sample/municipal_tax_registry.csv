@@ -1,0 +1,25 @@
+reg_no,plot_no,site_address,category,sq_m,tax_status,latitude,longitude
+TAX-2026-0001,W04-P001,"101 Heritage Boulevard, Ward 04",Residential,865.0,Paid,19.07432,72.87532
+TAX-2026-0002,W04-P002,"102 Heritage Boulevard, Ward 04",Residential,880.0,Paid,19.07432,72.87612
+TAX-2026-0003,W04-P003,"103 Heritage Boulevard, Ward 04",Commercial,895.0,Paid,19.07432,72.87692
+TAX-2026-0004,W04-P004,"104 Heritage Boulevard, Ward 04",Residential,910.0,Paid,19.07432,72.87772
+TAX-2026-0005,W04-P005,"105 Heritage Boulevard, Ward 04",Residential,925.0,Paid,19.07432,72.87852
+TAX-2026-0006,W04-P006,"106 Heritage Boulevard, Ward 04",Commercial,940.0,Paid,19.07432,72.87932
+TAX-2026-0007,W04-P007,"107 Heritage Boulevard, Ward 04",Residential,955.0,Paid,19.07512,72.87532
+TAX-2026-0008,W04-P008,"108 Heritage Boulevard, Ward 04",Residential,970.0,Paid,19.07512,72.87612
+TAX-2026-0009,W04-P009,"109 Heritage Boulevard, Ward 04",Commercial,985.0,Paid,19.07512,72.87692
+TAX-2026-0010,W04-P010,"110 Heritage Boulevard, Ward 04",Residential,1000.0,Paid,19.07512,72.87772
+TAX-2026-0011,W04-P011,"111 Heritage Boulevard, Ward 04",Residential,1015.0,Paid,19.07512,72.87852
+TAX-2026-0012,W04-P012,"112 Heritage Boulevard, Ward 04",Commercial,1030.0,Paid,19.07512,72.87932
+TAX-2026-0013,W04-P013,"113 Heritage Boulevard, Ward 04",Residential,1045.0,Paid,19.07592,72.87532
+TAX-2026-0014,W04-P014,"114 Heritage Boulevard, Ward 04",Residential,1060.0,Paid,19.07592,72.87612
+TAX-2026-0015,W04-P015,"115 Heritage Boulevard, Ward 04",Commercial,1075.0,Paid,19.07592,72.87692
+TAX-2026-0016,W04-P016,"116 Heritage Boulevard, Ward 04",Residential,1090.0,Paid,19.07592,72.87772
+TAX-2026-0017,W04-P017,"117 Heritage Boulevard, Ward 04",Residential,1105.0,Paid,19.07592,72.87852
+TAX-2026-0018,W04-P018,"118 Heritage Boulevard, Ward 04",Commercial,1120.0,Paid,19.07592,72.87932
+TAX-2026-0019,W04-P019,"119 Heritage Boulevard, Ward 04",Residential,1135.0,Paid,19.07672,72.87532
+TAX-2026-0020,W04-P020,"120 Heritage Boulevard, Ward 04",Residential,1150.0,Paid,19.07672,72.87612
+TAX-2026-0021,W04-P021,"121 Heritage Boulevard, Ward 04",Commercial,1165.0,Paid,19.07672,72.87692
+TAX-2026-0022,W04-P022,"122 Heritage Boulevard, Ward 04",Residential,1180.0,Paid,19.07672,72.87772
+TAX-2026-0023,W04-P023,"123 Heritage Boulevard, Ward 04",Residential,1195.0,Paid,19.07672,72.87852
+TAX-2026-0024,W04-P024,"124 Heritage Boulevard, Ward 04",Commercial,1210.0,Paid,19.07672,72.87932

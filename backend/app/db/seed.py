@@ -22,8 +22,9 @@ from app.models import (
     Layer,
     User,
     AuditEvent,
+    RecordVersion,
 )
-from app.db.spatial import compute_bbox, compute_geodesic_area_sqm
+from app.db.spatial import compute_bbox, compute_geodesic_area_sqm, geom_to_geojson_dict
 from app.services.matching.engine import run_candidate_matching_job
 from app.core.config import settings
 
@@ -235,6 +236,27 @@ def seed_sample_data(db: Session):
         )
         db.add(parcel)
         db.flush()
+
+        v1 = RecordVersion(
+            canonical_type="parcel",
+            canonical_id=parcel.id,
+            version_number=1,
+            snapshot={
+                "parcel_code": parcel.parcel_code,
+                "display_label": parcel.display_label,
+                "land_use": parcel.land_use,
+                "reported_area": parcel.reported_area,
+                "computed_area": parcel.computed_area,
+                "status": parcel.status,
+                "geometry": geom_to_geojson_dict(parcel.geom),
+            },
+            change_summary="Initial canonical baseline publication from Ward 04 Cadastral Base Map",
+            changed_by=admin_id,
+        )
+        db.add(v1)
+        db.flush()
+        parcel.current_version_id = v1.id
+
         parcels_created.append(parcel)
 
         link = SourceRecordLink(

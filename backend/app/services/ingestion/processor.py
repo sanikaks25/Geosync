@@ -19,8 +19,9 @@ from app.models import (
     SourceRecordLink,
     QualityIssue,
     Layer,
+    RecordVersion,
 )
-from app.db.spatial import compute_bbox, compute_geodesic_area_sqm
+from app.db.spatial import compute_bbox, compute_geodesic_area_sqm, geom_to_geojson_dict
 from app.services.geospatial.crs import reproject_geometry
 from app.services.geospatial.validator import validate_geometry, check_area_discrepancy
 from app.services.ingestion.mapping import infer_canonical_mapping, extract_record_from_row
@@ -237,6 +238,27 @@ def process_dataset_job(db: Session, job_id: str) -> ProcessingJob:
         )
         db.add(parcel)
         db.flush()
+
+        # Create baseline RecordVersion (v1)
+        v1 = RecordVersion(
+            canonical_type="parcel",
+            canonical_id=parcel.id,
+            version_number=1,
+            snapshot={
+                "parcel_code": parcel.parcel_code,
+                "display_label": parcel.display_label,
+                "land_use": parcel.land_use,
+                "reported_area": parcel.reported_area,
+                "computed_area": parcel.computed_area,
+                "status": parcel.status,
+                "geometry": geom_to_geojson_dict(parcel.geom),
+            },
+            change_summary=f"Initial canonical parcel publication from {dataset.name}",
+            changed_by=job.created_by,
+        )
+        db.add(v1)
+        db.flush()
+        parcel.current_version_id = v1.id
 
         # Link SourceFeature to Canonical Parcel
         link = SourceRecordLink(

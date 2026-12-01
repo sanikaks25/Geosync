@@ -148,7 +148,91 @@ export interface DashboardSummary {
   layers_summary: any[];
 }
 
+export interface RtcDocumentData {
+  district?: string;
+  taluk?: string;
+  hobli?: string;
+  village?: string;
+  survey_number?: string;
+  hissa_number?: string;
+  extent_acres?: number;
+  extent_guntas?: number;
+  extent_raw?: string;
+  extent_sqm?: number;
+  land_classification?: string;
+  record_date?: string;
+  khata_number?: string;
+  overall_confidence?: number;
+  fields_confidence?: Record<string, number>;
+  fields_status?: Record<string, string>;
+  raw_text_excerpt?: string;
+  extraction_method?: string;
+  warnings?: string[];
+}
+
+export interface FieldComparisonResult {
+  field: string;
+  geosync_value?: any;
+  rtc_value?: any;
+  status: string; // 'Match' | 'Mismatch' | 'Missing in GeoSync' | 'Missing in RTC' | 'Unable to compare' | 'Needs review'
+  rule: string;
+  explanation: string;
+}
+
+export interface SpatialValidationSummary {
+  is_valid_geometry: boolean;
+  geometry_type?: string;
+  crs: string;
+  bbox?: number[];
+  computed_area_sqm?: number;
+  reported_area_sqm?: number;
+  rtc_area_sqm?: number;
+  area_discrepancy_percent?: number;
+  area_tolerance_percent: number;
+  overlaps_detected: number;
+  boundary_disclaimer: string;
+}
+
+export interface BhoomiValidationRecord {
+  id: string;
+  parcel_id?: string;
+  parcel_code?: string;
+  source_type: string;
+  source_filename?: string;
+  is_official_source: boolean;
+  verification_method: string;
+  record_date?: string;
+  overall_status: string;
+  recommended_action: string;
+  notes?: string;
+  extracted_fields: RtcDocumentData;
+  geosync_fields: Record<string, any>;
+  field_comparisons: FieldComparisonResult[];
+  spatial_validation?: SpatialValidationSummary;
+  validated_by?: string;
+  created_at: string;
+}
+
+export interface BhoomiStatusResponse {
+  official_api_available: boolean;
+  official_api_message: string;
+  ai_provider_configured: boolean;
+  ai_provider_name: string;
+  pypdf_ocr_available: boolean;
+  supported_formats: string[];
+  system_notice: string;
+}
+
+export interface DemoFixture {
+  id: string;
+  name: string;
+  scenario: string;
+  description: string;
+  data: RtcDocumentData;
+}
+
 const API_BASE = '/api/v1';
+
 
 async function request<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
   const token = localStorage.getItem('geosync_token');
@@ -310,4 +394,27 @@ export const api = {
   // Notifications
   getNotifications: () => request<any[]>('/notifications'),
   markNotificationRead: (id: string) => request(`/notifications/${id}/read`, { method: 'PATCH' }),
+
+  // Bhoomi Validation
+  getBhoomiStatus: () => request<BhoomiStatusResponse>('/bhoomi/status'),
+  getBhoomiDemoFixtures: () => request<DemoFixture[]>('/bhoomi/demo-fixtures'),
+  uploadRtcDocument: (formData: FormData) =>
+    request<{ filename: string; file_size_bytes: number; content_type: string; extraction: RtcDocumentData; message: string }>('/bhoomi/upload-rtc', {
+      method: 'POST',
+      body: formData,
+    }),
+  compareBhoomiRecord: (data: { parcel_id: string; rtc_data: RtcDocumentData; source_filename?: string; source_type?: string; notes?: string }) =>
+    request<BhoomiValidationRecord>('/bhoomi/compare', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    }),
+  getBhoomiValidations: (params?: { page?: number; page_size?: number; status?: string }) => {
+    const q = new URLSearchParams();
+    if (params?.page) q.append('page', params.page.toString());
+    if (params?.page_size) q.append('page_size', params.page_size.toString());
+    if (params?.status) q.append('status_filter', params.status);
+    return request<{ items: BhoomiValidationRecord[]; total: number; page: number; page_size: number }>(`/bhoomi/validations?${q.toString()}`);
+  },
+  getBhoomiValidation: (id: string) => request<BhoomiValidationRecord>(`/bhoomi/validations/${id}`),
+  getBhoomiExportUrl: (id: string) => `/api/v1/bhoomi/validations/${id}/export`,
 };

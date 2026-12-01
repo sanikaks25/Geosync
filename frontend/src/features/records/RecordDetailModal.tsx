@@ -9,6 +9,8 @@ import {
   MapPin,
   Clock,
   Layers,
+  Save,
+  Send,
 } from 'lucide-react';
 import { api, Parcel } from '../../api/client';
 import { useAuth } from '../../context/AuthContext';
@@ -37,12 +39,14 @@ export const RecordDetailModal: React.FC<RecordDetailModalProps> = ({
   const [reportedArea, setReportedArea] = useState<number | ''>('');
   const [rationale, setRationale] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [notification, setNotification] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
 
   useEffect(() => {
     if (parcel) {
-      setDisplayLabel(parcel.display_label);
+      setDisplayLabel(parcel.display_label || '');
       setLandUse(parcel.land_use || 'Residential');
       setReportedArea(parcel.reported_area || '');
+      setNotification(null);
       // Fetch version history
       setLoadingHistory(true);
       api.getParcelVersions(parcel.id)
@@ -57,17 +61,26 @@ export const RecordDetailModal: React.FC<RecordDetailModalProps> = ({
   const handleDirectEdit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setNotification(null);
     try {
       await api.updateParcel(parcel.id, {
         display_label: displayLabel,
         land_use: landUse,
         reported_area: reportedArea ? Number(reportedArea) : null,
       });
-      alert('Parcel updated successfully! A new immutable version was recorded.');
+      setNotification({
+        type: 'success',
+        message: 'Parcel record updated successfully. A new version was recorded.',
+      });
       onUpdated();
-      onClose();
+      setTimeout(() => {
+        onClose();
+      }, 1200);
     } catch (err: any) {
-      alert(`Edit error: ${err.message}`);
+      setNotification({
+        type: 'error',
+        message: err.message || 'Failed to update parcel record.',
+      });
     } finally {
       setIsSubmitting(false);
     }
@@ -75,11 +88,15 @@ export const RecordDetailModal: React.FC<RecordDetailModalProps> = ({
 
   const handleProposeChange = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!rationale) {
-      alert('Please provide a justification / rationale for the change proposal.');
+    if (!rationale.trim()) {
+      setNotification({
+        type: 'error',
+        message: 'Please provide a clear justification for the proposed change.',
+      });
       return;
     }
     setIsSubmitting(true);
+    setNotification(null);
     try {
       await api.submitChangeProposal({
         canonical_type: 'parcel',
@@ -91,51 +108,67 @@ export const RecordDetailModal: React.FC<RecordDetailModalProps> = ({
         },
         rationale,
       });
-      alert('Change proposal submitted for Land-Record Officer review!');
+      setNotification({
+        type: 'success',
+        message: 'Change proposal submitted for Land-Record Officer review.',
+      });
       onUpdated();
-      onClose();
+      setTimeout(() => {
+        onClose();
+      }, 1200);
     } catch (err: any) {
-      alert(`Proposal error: ${err.message}`);
+      setNotification({
+        type: 'error',
+        message: err.message || 'Failed to submit proposal.',
+      });
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-      <div className="w-full max-w-2xl rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+      <div className="w-full max-w-2xl rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
         {/* Header */}
-        <div className="p-5 border-b border-slate-800 flex items-center justify-between bg-slate-850">
+        <div className="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50/80 dark:bg-slate-850">
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-brand-500/20 text-brand-300 border border-brand-500/30">
+              <span className="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
                 {parcel.parcel_code || 'Cadastral Parcel'}
               </span>
-              <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">
+              <span className="text-[10px] font-semibold uppercase px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
                 {parcel.status}
               </span>
             </div>
-            <h3 className="text-base font-bold text-white mt-1.5">{parcel.display_label}</h3>
+            <h3 className="text-base font-bold text-slate-900 dark:text-white mt-1.5">{parcel.display_label}</h3>
           </div>
-          <button onClick={onClose} className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
+          <button
+            onClick={onClose}
+            className="p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+            aria-label="Close modal"
+          >
             <X className="h-5 w-5" />
           </button>
         </div>
 
         {/* Tabs */}
-        <div className="flex border-b border-slate-800 bg-slate-900/80 px-6 gap-6 text-xs font-semibold">
+        <div className="flex border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-6 gap-6 text-xs font-semibold">
           <button
             onClick={() => setActiveTab('details')}
             className={`py-3 border-b-2 transition ${
-              activeTab === 'details' ? 'border-brand-500 text-white' : 'border-transparent text-slate-400 hover:text-slate-200'
+              activeTab === 'details'
+                ? 'border-blue-600 text-blue-600 dark:text-blue-400'
+                : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
             }`}
           >
-            Attributes & Lineage
+            Attributes & Details
           </button>
           <button
             onClick={() => setActiveTab('edit')}
             className={`py-3 border-b-2 transition ${
-              activeTab === 'edit' ? 'border-brand-500 text-white' : 'border-transparent text-slate-400 hover:text-slate-200'
+              activeTab === 'edit'
+                ? 'border-blue-600 text-blue-600 dark:text-blue-400'
+                : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
             }`}
           >
             Edit / Propose Change
@@ -143,7 +176,9 @@ export const RecordDetailModal: React.FC<RecordDetailModalProps> = ({
           <button
             onClick={() => setActiveTab('history')}
             className={`py-3 border-b-2 transition flex items-center gap-1.5 ${
-              activeTab === 'history' ? 'border-brand-500 text-white' : 'border-transparent text-slate-400 hover:text-slate-200'
+              activeTab === 'history'
+                ? 'border-blue-600 text-blue-600 dark:text-blue-400'
+                : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
             }`}
           >
             <History className="h-3.5 w-3.5" /> Version History ({versions.length})
@@ -151,63 +186,78 @@ export const RecordDetailModal: React.FC<RecordDetailModalProps> = ({
         </div>
 
         {/* Content Body */}
-        <div className="flex-1 overflow-y-auto p-6 text-xs">
+        <div className="flex-1 overflow-y-auto p-5 sm:p-6 text-xs">
+          {notification && (
+            <div
+              className={`mb-4 p-3 rounded-lg border text-xs flex items-center gap-2 ${
+                notification.type === 'success'
+                  ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300'
+                  : 'bg-red-50 dark:bg-red-950/40 border-red-200 dark:border-red-800 text-red-800 dark:text-red-300'
+              }`}
+            >
+              <CheckCircle2 className="h-4 w-4 flex-shrink-0" />
+              <span>{notification.message}</span>
+            </div>
+          )}
+
           {activeTab === 'details' && (
             <div className="space-y-5">
               {/* Metrics Grid */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-800/40 p-4 rounded-xl border border-slate-700/50">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 dark:bg-slate-800/40 p-4 rounded-xl border border-slate-200 dark:border-slate-700/60">
                 <div>
-                  <p className="text-slate-500 text-[11px]">Land Use</p>
-                  <p className="font-semibold text-slate-200 mt-0.5">{parcel.land_use || 'Residential'}</p>
+                  <p className="text-slate-500 dark:text-slate-400 text-[11px]">Land Use</p>
+                  <p className="font-semibold text-slate-800 dark:text-slate-200 mt-0.5">{parcel.land_use || 'Residential'}</p>
                 </div>
                 <div>
-                  <p className="text-slate-500 text-[11px]">Computed Area</p>
-                  <p className="font-semibold text-slate-200 mt-0.5">{parcel.computed_area ? `${parcel.computed_area} m²` : 'N/A'}</p>
+                  <p className="text-slate-500 dark:text-slate-400 text-[11px]">Computed Area</p>
+                  <p className="font-semibold text-slate-800 dark:text-slate-200 mt-0.5">{parcel.computed_area ? `${parcel.computed_area.toLocaleString()} m²` : 'N/A'}</p>
                 </div>
                 <div>
-                  <p className="text-slate-500 text-[11px]">Reported Area</p>
-                  <p className="font-semibold text-slate-200 mt-0.5">{parcel.reported_area ? `${parcel.reported_area} m²` : 'N/A'}</p>
+                  <p className="text-slate-500 dark:text-slate-400 text-[11px]">Reported Area</p>
+                  <p className="font-semibold text-slate-800 dark:text-slate-200 mt-0.5">{parcel.reported_area ? `${parcel.reported_area.toLocaleString()} m²` : 'N/A'}</p>
                 </div>
                 <div>
-                  <p className="text-slate-500 text-[11px]">Admin Zone</p>
-                  <p className="font-semibold text-slate-200 mt-0.5">{parcel.administrative_area_id || 'Ward-04'}</p>
+                  <p className="text-slate-500 dark:text-slate-400 text-[11px]">Admin Zone</p>
+                  <p className="font-semibold text-slate-800 dark:text-slate-200 mt-0.5">{parcel.administrative_area_id || 'Ward 04'}</p>
                 </div>
               </div>
 
-              {/* Linked Municipal Property Ledgers */}
+              {/* Linked Property Records */}
               <div>
-                <h4 className="text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                  <Building2 className="h-3.5 w-3.5 text-brand-400" />
+                <h4 className="text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                  <Building2 className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
                   Linked Municipal Property Records
                 </h4>
                 {parcel.property_records && parcel.property_records.length > 0 ? (
                   <div className="space-y-2">
                     {parcel.property_records.map((pr: any) => (
-                      <div key={pr.id} className="p-3 rounded-lg bg-slate-800/50 border border-slate-700/60">
+                      <div key={pr.id} className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/60">
                         <div className="flex items-center justify-between">
-                          <span className="font-semibold text-slate-200">{pr.external_property_id}</span>
-                          <span className="text-[10px] text-slate-400">{pr.record_type}</span>
+                          <span className="font-semibold text-slate-800 dark:text-slate-200">{pr.external_property_id}</span>
+                          <span className="text-[10px] text-slate-500 dark:text-slate-400">{pr.record_type}</span>
                         </div>
-                        <p className="text-slate-400 text-[11px] mt-1">{pr.address_text}</p>
+                        <p className="text-slate-600 dark:text-slate-400 text-[11px] mt-1">{pr.address_text}</p>
                         <p className="text-slate-500 text-[10px] mt-0.5">Authority: {pr.source_authority || 'Municipal Tax Department'}</p>
                       </div>
                     ))}
                   </div>
                 ) : (
-                  <p className="text-slate-500 italic p-3 rounded-lg bg-slate-800/30">No external property records linked.</p>
+                  <p className="text-slate-500 italic p-3 rounded-lg bg-slate-50 dark:bg-slate-800/30 border border-slate-200 dark:border-slate-800">
+                    No external municipal property records linked.
+                  </p>
                 )}
               </div>
 
               {/* Provenance & Geometry Info */}
               <div>
-                <h4 className="text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                  <MapPin className="h-3.5 w-3.5 text-emerald-400" />
+                <h4 className="text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                  <MapPin className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
                   Spatial Reference & Geometry
                 </h4>
-                <div className="p-3 rounded-lg bg-slate-800/30 border border-slate-700/40 text-slate-400 text-[11px] font-mono leading-relaxed">
+                <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/30 border border-slate-200 dark:border-slate-700/40 text-slate-600 dark:text-slate-400 text-[11px] font-mono leading-relaxed">
                   SRID: EPSG:4326 (WGS 84)<br />
                   Updated at: {new Date(parcel.updated_at).toLocaleString()}<br />
-                  Internal Identity: {parcel.id}
+                  System Identifier: {parcel.id}
                 </div>
               </div>
             </div>
@@ -215,28 +265,30 @@ export const RecordDetailModal: React.FC<RecordDetailModalProps> = ({
 
           {activeTab === 'edit' && (
             <div className="space-y-4">
-              <div className="p-3 rounded-xl bg-brand-950/30 border border-brand-800/40 text-brand-300 text-xs">
-                Edit authorized attributes. If direct edit permission is available, changes will be immediately committed with a new immutable version snapshot. Otherwise, changes are submitted as a reviewable proposal.
+              <div className="p-3 rounded-lg bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900/60 text-blue-800 dark:text-blue-300 text-xs">
+                {hasPermission('parcel:edit')
+                  ? 'Authorized officers may update attributes directly. A new immutable version snapshot will be saved to the database.'
+                  : 'Enter the proposed attributes and a brief rationale. Changes will be placed in the review queue for officer approval.'}
               </div>
 
               <div className="space-y-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">Display Label</label>
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Display Label</label>
                   <input
                     type="text"
                     value={displayLabel}
                     onChange={(e) => setDisplayLabel(e.target.value)}
-                    className="w-full rounded-xl bg-slate-800 border border-slate-700 px-3 py-2 text-xs text-slate-100"
+                    className="w-full rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-1 focus:ring-blue-500"
                   />
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-300 mb-1">Land Use</label>
+                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Land Use</label>
                     <select
                       value={landUse}
                       onChange={(e) => setLandUse(e.target.value)}
-                      className="w-full rounded-xl bg-slate-800 border border-slate-700 px-3 py-2 text-xs text-slate-100"
+                      className="w-full rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-1 focus:ring-blue-500"
                     >
                       <option value="Residential">Residential</option>
                       <option value="Commercial">Commercial</option>
@@ -247,45 +299,47 @@ export const RecordDetailModal: React.FC<RecordDetailModalProps> = ({
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-300 mb-1">Reported Area (m²)</label>
+                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Reported Area (m²)</label>
                     <input
                       type="number"
                       value={reportedArea}
                       onChange={(e) => setReportedArea(e.target.value ? Number(e.target.value) : '')}
-                      className="w-full rounded-xl bg-slate-800 border border-slate-700 px-3 py-2 text-xs text-slate-100"
+                      className="w-full rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-1 focus:ring-blue-500"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">Change Rationale / Justification</label>
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Reason for Change / Justification</label>
                   <textarea
-                    rows={2}
+                    rows={3}
                     value={rationale}
                     onChange={(e) => setRationale(e.target.value)}
-                    placeholder="e.g. Field survey confirmed updated commercial status..."
-                    className="w-full rounded-xl bg-slate-800 border border-slate-700 px-3 py-2 text-xs text-slate-100 placeholder-slate-500"
+                    placeholder="Enter the reason for this modification (e.g. Field inspection confirmed commercial use)..."
+                    className="w-full rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-blue-500"
                   />
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-slate-800 flex justify-end gap-2">
+              <div className="pt-3 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-2.5">
                 <button
                   type="button"
                   onClick={handleProposeChange}
                   disabled={isSubmitting}
-                  className="rounded-xl bg-purple-600 px-4 py-2 text-xs font-semibold text-white shadow hover:bg-purple-500"
+                  className="rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 px-4 py-2 text-xs font-semibold text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition flex items-center gap-1.5"
                 >
-                  Submit Change Proposal
+                  <Send className="h-3.5 w-3.5" />
+                  <span>Submit Proposal</span>
                 </button>
                 {hasPermission('parcel:edit') && (
                   <button
                     type="button"
                     onClick={handleDirectEdit}
                     disabled={isSubmitting}
-                    className="rounded-xl bg-brand-600 px-4 py-2 text-xs font-semibold text-white shadow hover:bg-brand-500"
+                    className="rounded-lg bg-blue-600 hover:bg-blue-700 px-4 py-2 text-xs font-semibold text-white shadow-sm transition flex items-center gap-1.5"
                   >
-                    Direct Save & Version
+                    <Save className="h-3.5 w-3.5" />
+                    <span>Save Changes</span>
                   </button>
                 )}
               </div>
@@ -295,20 +349,20 @@ export const RecordDetailModal: React.FC<RecordDetailModalProps> = ({
           {activeTab === 'history' && (
             <div className="space-y-3">
               {loadingHistory ? (
-                <p className="text-center py-6 text-slate-500">Loading version lineage...</p>
+                <p className="text-center py-6 text-slate-500 dark:text-slate-400">Loading version history...</p>
               ) : versions.length === 0 ? (
-                <p className="text-center py-6 text-slate-500">No previous version snapshots found.</p>
+                <p className="text-center py-6 text-slate-500 dark:text-slate-400">No previous versions recorded.</p>
               ) : (
                 versions.map((ver) => (
-                  <div key={ver.id} className="p-3 rounded-lg bg-slate-800/40 border border-slate-700/60 flex items-start justify-between">
+                  <div key={ver.id} className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/60 flex items-start justify-between">
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="font-bold text-slate-200">Version {ver.version_number}</span>
+                        <span className="font-bold text-slate-800 dark:text-slate-200">Version {ver.version_number}</span>
                         <span className="text-[10px] text-slate-500">{new Date(ver.created_at).toLocaleString()}</span>
                       </div>
-                      <p className="text-slate-400 text-xs mt-1">{ver.change_summary || 'Snapshot update'}</p>
+                      <p className="text-slate-600 dark:text-slate-400 text-xs mt-1">{ver.change_summary || 'Snapshot update'}</p>
                     </div>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400">
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
                       ID: {ver.id.slice(0, 8)}
                     </span>
                   </div>

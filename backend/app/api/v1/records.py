@@ -67,7 +67,12 @@ def list_parcels(
             "administrative_area_id": p.administrative_area_id,
             "display_label": p.display_label,
             "land_use": p.land_use,
-            "reported_area": p.reported_area,
+            "reported_area": (
+                float(p.reported_area)
+                if p.reported_area is not None
+                    and str(p.reported_area).strip().replace(".", "", 1).isdigit()
+                else None
+            ),
             "area_unit": p.area_unit,
             "computed_area": p.computed_area,
             "status": p.status,

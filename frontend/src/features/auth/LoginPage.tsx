@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Radio, Lock, Mail, AlertTriangle, ArrowRight, ShieldCheck, UserCheck } from 'lucide-react';
+import { Landmark, Lock, Mail, AlertTriangle, ArrowRight, ShieldCheck, UserCheck } from 'lucide-react';
 import { api } from '../../api/client';
 import { useAuth } from '../../context/AuthContext';
+import { ThemeToggle } from '../../components/layout/ThemeToggle';
 
 export const LoginPage: React.FC = () => {
   const navigate = useNavigate();
@@ -29,7 +30,7 @@ export const LoginPage: React.FC = () => {
       });
       navigate('/');
     } catch (err: any) {
-      setError(err.message || 'Invalid email or password');
+      setError(err.message || 'Invalid email or password. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -38,7 +39,6 @@ export const LoginPage: React.FC = () => {
   const handleQuickLogin = (demoEmail: string, demoPass: string) => {
     setEmail(demoEmail);
     setPassword(demoPass);
-    // Auto submit
     setLoading(true);
     setError(null);
     api.login({ email: demoEmail, password: demoPass })
@@ -54,118 +54,189 @@ export const LoginPage: React.FC = () => {
         });
         navigate('/');
       })
-      .catch((err) => setError(err.message))
+      .catch((err) => setError(err.message || 'Login failed. Please try again.'))
       .finally(() => setLoading(false));
   };
 
   const demoAccounts = [
-    { role: 'Administrator', email: 'admin@geosync.local', pass: 'GeoSyncAdmin2026!', desc: 'Full administration, security & audit' },
-    { role: 'Land-Record Officer', email: 'officer@geosync.local', pass: 'GeoSyncOfficer2026!', desc: 'Approve proposals & match candidates' },
-    { role: 'GIS Analyst', email: 'analyst@geosync.local', pass: 'GeoSyncAnalyst2026!', desc: 'Ingest datasets, CRS mapping & spatial analytics' },
-    { role: 'Surveyor', email: 'surveyor@geosync.local', pass: 'GeoSyncSurveyor2026!', desc: 'Submit field surveys & propose changes' },
-    { role: 'Read-Only Viewer', email: 'viewer@geosync.local', pass: 'GeoSyncViewer2026!', desc: 'Inspect published records and map layers' },
+    {
+      role: 'Administrator',
+      email: 'admin@geosync.local',
+      pass: 'GeoSyncAdmin2026!',
+      desc: 'System governance, user accounts, and audit log',
+      badge: 'Admin',
+    },
+    {
+      role: 'Land-Record Officer',
+      email: 'officer@geosync.local',
+      pass: 'GeoSyncOfficer2026!',
+      desc: 'Review and approve record matches and change proposals',
+      badge: 'Officer',
+    },
+    {
+      role: 'GIS Analyst',
+      email: 'analyst@geosync.local',
+      pass: 'GeoSyncAnalyst2026!',
+      desc: 'Upload datasets, coordinate systems, and data quality',
+      badge: 'Analyst',
+    },
+    {
+      role: 'Surveyor',
+      email: 'surveyor@geosync.local',
+      pass: 'GeoSyncSurveyor2026!',
+      desc: 'Field surveys and proposed parcel boundary updates',
+      badge: 'Surveyor',
+    },
+    {
+      role: 'Viewer',
+      email: 'viewer@geosync.local',
+      pass: 'GeoSyncViewer2026!',
+      desc: 'Read-only access to published parcels and maps',
+      badge: 'Viewer',
+    },
   ];
 
   return (
-    <div className="min-h-screen w-screen flex items-center justify-center bg-slate-950 p-4 relative overflow-hidden">
-      {/* Decorative ambient gradients */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-600/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-600/10 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="w-full max-w-md space-y-6 relative z-10">
-        {/* Brand Logo & Header */}
-        <div className="text-center space-y-2">
-          <div className="h-12 w-12 rounded-2xl bg-gradient-to-tr from-brand-600 to-indigo-500 mx-auto flex items-center justify-center shadow-xl shadow-brand-500/25">
-            <Radio className="h-6 w-6 text-white" />
+    <div className="min-h-screen w-screen flex flex-col justify-between bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 p-4 sm:p-6 transition-colors">
+      {/* Top Header with Theme Switcher */}
+      <div className="w-full max-w-5xl mx-auto flex items-center justify-between py-2">
+        <div className="flex items-center gap-2.5">
+          <div className="h-8 w-8 rounded-lg bg-blue-600 flex items-center justify-center text-white shadow-sm">
+            <Landmark className="h-4 w-4" />
           </div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-white">GeoSync</h1>
-          <p className="text-xs text-slate-400 max-w-sm mx-auto">
-            Multi-Source Geospatial Data Integration & Urban Record Management Platform
-          </p>
+          <span className="text-sm font-bold tracking-tight text-slate-900 dark:text-white">
+            GeoSync Land Records
+          </span>
         </div>
+        <ThemeToggle variant="segmented" />
+      </div>
 
-        {/* Login Card */}
-        <div className="rounded-2xl bg-slate-900/90 border border-slate-800 p-6 shadow-2xl backdrop-blur-sm space-y-4">
-          {error && (
-            <div className="p-3 rounded-xl bg-red-950/40 border border-red-800/60 text-xs text-red-300 flex items-center gap-2">
-              <AlertTriangle className="h-4 w-4 text-red-400 flex-shrink-0" />
-              <span>{error}</span>
-            </div>
-          )}
+      {/* Main Content Area */}
+      <div className="w-full max-w-5xl mx-auto my-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center py-6">
+        {/* Left Side: System Information */}
+        <div className="lg:col-span-6 space-y-4">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 text-xs font-medium">
+            <ShieldCheck className="h-3.5 w-3.5" />
+            <span>Municipal Land Information System</span>
+          </div>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">Email Address</label>
-              <div className="relative">
-                <Mail className="h-4 w-4 text-slate-500 absolute left-3 top-2.5" />
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="officer@geosync.local"
-                  className="w-full rounded-xl bg-slate-800 border border-slate-700 pl-9 pr-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:ring-1 focus:ring-brand-500"
-                />
-              </div>
-            </div>
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+            Integrated Land Records & Spatial Workspace
+          </h1>
 
-            <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">Password</label>
-              <div className="relative">
-                <Lock className="h-4 w-4 text-slate-500 absolute left-3 top-2.5" />
-                <input
-                  type="password"
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••••••"
-                  className="w-full rounded-xl bg-slate-800 border border-slate-700 pl-9 pr-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:ring-1 focus:ring-brand-500"
-                />
-              </div>
-            </div>
+          <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            A unified municipal workspace to view, match, and manage land parcels, survey boundaries, and property registers with complete audit tracking and human review.
+          </p>
 
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-xs shadow-lg shadow-brand-600/30 transition flex items-center justify-center gap-2 disabled:opacity-50"
-            >
-              {loading ? 'Authenticating...' : 'Sign in to Workspace'}
-              <ArrowRight className="h-3.5 w-3.5" />
-            </button>
-          </form>
-
-          {/* Quick Demo Accounts Switcher */}
-          <div className="pt-3 border-t border-slate-800/80 space-y-2">
-            <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider text-center">
-              Quick Switch Role (Demo Accounts):
+          {/* Quick Demo Access Header */}
+          <div className="pt-2">
+            <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
+              Demonstration Accounts (Click any role to test):
             </p>
-            <div className="grid grid-cols-1 gap-1.5">
-              {demoAccounts.map((acc) => (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {demoAccounts.map((account) => (
                 <button
-                  key={acc.role}
+                  key={account.role}
                   type="button"
-                  onClick={() => handleQuickLogin(acc.email, acc.pass)}
-                  className="w-full p-2 rounded-lg bg-slate-800/60 hover:bg-slate-800 border border-slate-700/60 text-left text-xs transition flex items-center justify-between group"
+                  onClick={() => handleQuickLogin(account.email, account.pass)}
+                  className="p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-blue-400 dark:hover:border-blue-600 text-left transition shadow-sm group"
                 >
-                  <div>
-                    <span className="font-semibold text-slate-200 group-hover:text-brand-300 transition">
-                      {acc.role}
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-slate-900 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition">
+                      {account.role}
                     </span>
-                    <span className="text-[10px] text-slate-400 block">{acc.desc}</span>
+                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                      Sign in
+                    </span>
                   </div>
-                  <span className="text-[10px] font-mono text-slate-500 group-hover:text-slate-300">
-                    Auto-login &rarr;
-                  </span>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 line-clamp-1">
+                    {account.desc}
+                  </p>
                 </button>
               ))}
             </div>
           </div>
         </div>
 
-        {/* Legal Disclaimer */}
-        <p className="text-[11px] text-slate-500 text-center leading-relaxed">
-          GeoSync is an informational evidence-based spatial reconciliation platform. It does not independently establish official legal ownership.
-        </p>
+        {/* Right Side: Sign-In Form */}
+        <div className="lg:col-span-6 max-w-md w-full mx-auto">
+          <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+            <div className="mb-6">
+              <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+                Sign In
+              </h2>
+              <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
+                Enter your municipal account credentials to continue.
+              </p>
+            </div>
+
+            {error && (
+              <div className="mb-4 p-3 rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/60 text-xs text-red-700 dark:text-red-300 flex items-start gap-2.5">
+                <AlertTriangle className="h-4 w-4 text-red-600 dark:text-red-400 flex-shrink-0 mt-0.5" />
+                <span>{error}</span>
+              </div>
+            )}
+
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                  Email Address
+                </label>
+                <div className="relative">
+                  <Mail className="h-4 w-4 text-slate-400 absolute left-3 top-3" />
+                  <input
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="officer@geosync.local"
+                    className="w-full rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 pl-9 pr-3 py-2 text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                  Password
+                </label>
+                <div className="relative">
+                  <Lock className="h-4 w-4 text-slate-400 absolute left-3 top-3" />
+                  <input
+                    type="password"
+                    required
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="••••••••••••"
+                    className="w-full rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 pl-9 pr-3 py-2 text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                  />
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full py-2.5 px-4 rounded-lg bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white font-semibold text-xs transition shadow-sm flex items-center justify-center gap-2 mt-2"
+              >
+                {loading ? (
+                  <>
+                    <div className="h-3.5 w-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                    <span>Signing in...</span>
+                  </>
+                ) : (
+                  <>
+                    <span>Sign In</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </>
+                )}
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      {/* Footer Notice */}
+      <div className="w-full max-w-5xl mx-auto py-3 text-center border-t border-slate-200 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400">
+        GeoSync Land Record Management • PostGIS Spatial Database • Municipal Decision Support Workspace
       </div>
     </div>
   );

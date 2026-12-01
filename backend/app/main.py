@@ -25,6 +25,7 @@ from app.api.v1.reports import router as reports_router
 from app.api.v1.exports import router as exports_router
 from app.api.v1.admin import router as admin_router
 from app.api.v1.notifications import router as notifications_router
+from app.api.v1.bhoomi import router as bhoomi_router
 
 app = FastAPI(
     title=settings.PROJECT_NAME,
@@ -118,6 +119,7 @@ app.include_router(reports_router, prefix=api_v1_prefix)
 app.include_router(exports_router, prefix=api_v1_prefix)
 app.include_router(admin_router, prefix=api_v1_prefix)
 app.include_router(notifications_router, prefix=api_v1_prefix)
+app.include_router(bhoomi_router, prefix=api_v1_prefix)
 
 # Mount frontend production build if available
 from pathlib import Path

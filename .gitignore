@@ -40,5 +40,41 @@ backend/storage/exports/*
 
 # Environment
 .env
+.env.*
+!.env.example
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
 .DS_Store
 Thumbs.db
+
+# Database backups
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Python virtual environments
+.venv/
+venv/
+
+# Backup files
+*.bak
+*.bak_*
+*.db
+*.sqlite
+*.sqlite3
+# Bhoomi uploaded documents
+backend/storage/bhoomi_uploads/*
+!backend/storage/bhoomi_uploads/.gitkeep
+
+# Sample land records - keep private
+data/sample/bhoomi/*.pdf
+
+# Backup files
+*.bak
+*_backup_*

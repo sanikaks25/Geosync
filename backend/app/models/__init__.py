@@ -13,6 +13,8 @@ from app.models.governance import (
     SystemSetting,
 )
 
+from app.models.bhoomi import BhoomiValidation
+
 __all__ = [
     "Base",
     "User",
@@ -39,4 +41,5 @@ __all__ = [
     "Notification",
     "AuditEvent",
     "SystemSetting",
+    "BhoomiValidation",
 ]

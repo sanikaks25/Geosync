@@ -8,6 +8,7 @@ import {
   FileText,
   MapPin,
   RefreshCw,
+  Layers,
 } from 'lucide-react';
 import { api } from '../../api/client';
 
@@ -60,11 +61,11 @@ export const UploadModal: React.FC<UploadModalProps> = ({ isOpen, onClose, onSuc
       // 1. Create Dataset Metadata
       const ds = await api.createDataset({
         name,
-        source_name: sourceName || 'Municipal Authority',
+        source_name: sourceName || 'Municipal Cadastre Office',
         data_type: dataType,
         source_crs: sourceCrs,
         target_crs: targetCrs,
-        licence_note: 'Demonstration and integration dataset fixture.',
+        licence_note: 'Official municipal dataset for land record integration.',
       });
       setDatasetId(ds.id);
 
@@ -91,7 +92,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({ isOpen, onClose, onSuc
 
       setStep('mapping');
     } catch (err: any) {
-      setError(err.message || 'Upload failed');
+      setError(err.message || 'File upload failed. Please try again.');
       setStep('details');
     } finally {
       setLoading(false);
@@ -111,36 +112,42 @@ export const UploadModal: React.FC<UploadModalProps> = ({ isOpen, onClose, onSuc
       setStep('complete');
       onSuccess();
     } catch (err: any) {
-      setError(err.message || 'Processing failed');
+      setError(err.message || 'Dataset processing failed. Please try again.');
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-      <div className="w-full max-w-xl rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl overflow-hidden animate-in fade-in zoom-in-95">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+      <div className="w-full max-w-xl rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
         {/* Header */}
-        <div className="p-5 border-b border-slate-800 flex items-center justify-between bg-slate-850">
+        <div className="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50/80 dark:bg-slate-850">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-lg bg-brand-600/20 text-brand-400 border border-brand-500/30">
+            <div className="p-2 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800">
               <Upload className="h-4 w-4" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-white">Ingest Geospatial Dataset</h3>
-              <p className="text-xs text-slate-400">Validate schema, detect CRS, and map fields</p>
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white">Upload Dataset</h3>
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                Import spatial files, define coordinate systems, and map attributes
+              </p>
             </div>
           </div>
-          <button onClick={onClose} className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
+          <button
+            onClick={onClose}
+            className="p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+            aria-label="Close modal"
+          >
             <X className="h-5 w-5" />
           </button>
         </div>
 
         {/* Content Steps */}
-        <div className="p-6">
+        <div className="p-5 sm:p-6 text-xs">
           {error && (
-            <div className="mb-4 rounded-xl border border-red-800/60 bg-red-950/30 p-3 text-xs text-red-300 flex items-center gap-2">
-              <AlertTriangle className="h-4 w-4 text-red-400 flex-shrink-0" />
+            <div className="mb-4 rounded-lg border border-red-200 dark:border-red-900/60 bg-red-50 dark:bg-red-950/30 p-3 text-xs text-red-800 dark:text-red-300 flex items-start gap-2">
+              <AlertTriangle className="h-4 w-4 text-red-600 dark:text-red-400 flex-shrink-0 mt-0.5" />
               <span>{error}</span>
             </div>
           )}
@@ -149,63 +156,63 @@ export const UploadModal: React.FC<UploadModalProps> = ({ isOpen, onClose, onSuc
             <form onSubmit={handleStartUpload} className="space-y-4">
               {/* File Dropzone */}
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
-                  Dataset File (GeoJSON, CSV, Shapefile .zip, GeoPackage)
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  Geospatial File
                 </label>
-                <div className="border-2 border-dashed border-slate-700 hover:border-brand-500 rounded-xl p-5 text-center cursor-pointer transition bg-slate-800/40 relative">
+                <div className="border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-blue-500 rounded-xl p-5 text-center cursor-pointer transition bg-slate-50 dark:bg-slate-800/40 relative">
                   <input
                     type="file"
                     onChange={handleFileChange}
                     accept=".geojson,.json,.csv,.zip,.gpkg"
                     className="absolute inset-0 opacity-0 cursor-pointer"
                   />
-                  <FileText className="mx-auto h-8 w-8 text-slate-400 mb-1" />
+                  <FileText className="mx-auto h-7 w-7 text-slate-400 mb-1" />
                   {file ? (
                     <div>
-                      <p className="text-xs font-semibold text-brand-300">{file.name}</p>
-                      <p className="text-[11px] text-slate-500">{(file.size / (1024 * 1024)).toFixed(2)} MB</p>
+                      <p className="text-xs font-semibold text-blue-600 dark:text-blue-400">{file.name}</p>
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400">{(file.size / (1024 * 1024)).toFixed(2)} MB</p>
                     </div>
                   ) : (
                     <div>
-                      <p className="text-xs font-medium text-slate-300">Click to browse or drag and drop</p>
-                      <p className="text-[11px] text-slate-500 mt-0.5">Supports GeoJSON, CSV with coords, Shapefile ZIP, GeoPackage</p>
+                      <p className="text-xs font-medium text-slate-700 dark:text-slate-300">Click to select file or drag and drop</p>
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Supports GeoJSON, CSV with coordinates, Shapefile ZIP, and GeoPackage</p>
                     </div>
                   )}
                 </div>
               </div>
 
-              {/* Dataset Name */}
+              {/* Dataset Title */}
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">Dataset Title</label>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Dataset Title</label>
                 <input
                   type="text"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. Ward 04 Cadastral Survey 2026"
-                  className="w-full rounded-xl bg-slate-800 border border-slate-700 px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:ring-1 focus:ring-brand-500"
+                  className="w-full rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-blue-500"
                 />
               </div>
 
               {/* Source & Data Type */}
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">Source Name</label>
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Source Authority</label>
                   <input
                     type="text"
                     required
                     value={sourceName}
                     onChange={(e) => setSourceName(e.target.value)}
-                    placeholder="e.g. Municipal Cadastre Department"
-                    className="w-full rounded-xl bg-slate-800 border border-slate-700 px-3 py-2 text-xs text-slate-100 placeholder-slate-500"
+                    placeholder="e.g. Municipal Survey Office"
+                    className="w-full rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-blue-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">Dataset Type</label>
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Dataset Type</label>
                   <select
                     value={dataType}
                     onChange={(e) => setDataType(e.target.value)}
-                    className="w-full rounded-xl bg-slate-800 border border-slate-700 px-3 py-2 text-xs text-slate-100"
+                    className="w-full rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-1 focus:ring-blue-500"
                   >
                     <option value="cadastral_parcels">Cadastral Parcels</option>
                     <option value="property_register">Property Register</option>
@@ -218,42 +225,43 @@ export const UploadModal: React.FC<UploadModalProps> = ({ isOpen, onClose, onSuc
               {/* CRS Settings */}
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">Source CRS</label>
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Source Coordinate System</label>
                   <select
                     value={sourceCrs}
                     onChange={(e) => setSourceCrs(e.target.value)}
-                    className="w-full rounded-xl bg-slate-800 border border-slate-700 px-3 py-2 text-xs text-slate-100"
+                    className="w-full rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-1 focus:ring-blue-500"
                   >
                     <option value="EPSG:4326">EPSG:4326 (WGS 84 Lat/Lon)</option>
-                    <option value="EPSG:3857">EPSG:3857 (Web Mercator Meters)</option>
+                    <option value="EPSG:3857">EPSG:3857 (Web Mercator)</option>
                     <option value="EPSG:32643">EPSG:32643 (UTM 43N Metric)</option>
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">Target Storage CRS</label>
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Storage Coordinate System</label>
                   <input
                     type="text"
                     readOnly
-                    value="EPSG:4326 (Canonical)"
-                    className="w-full rounded-xl bg-slate-800/60 border border-slate-700 px-3 py-2 text-xs text-slate-400 cursor-not-allowed"
+                    value="EPSG:4326 (WGS 84)"
+                    className="w-full rounded-lg bg-slate-100 dark:bg-slate-800/60 border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs text-slate-500 dark:text-slate-400 cursor-not-allowed"
                   />
                 </div>
               </div>
 
-              <div className="pt-2 flex justify-end gap-2">
+              <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={onClose}
-                  className="rounded-xl px-4 py-2 text-xs font-medium text-slate-400 hover:bg-slate-800"
+                  className="rounded-lg px-3.5 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={loading || !file}
-                  className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-4 py-2 text-xs font-semibold text-white shadow-lg hover:bg-brand-500 disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-blue-700 disabled:opacity-50 transition"
                 >
-                  Inspect & Upload <ArrowRight className="h-3.5 w-3.5" />
+                  <span>Upload & Validate</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
                 </button>
               </div>
             </form>
@@ -261,37 +269,39 @@ export const UploadModal: React.FC<UploadModalProps> = ({ isOpen, onClose, onSuc
 
           {step === 'uploading' && (
             <div className="py-12 text-center space-y-3">
-              <RefreshCw className="mx-auto h-8 w-8 text-brand-400 animate-spin" />
-              <p className="text-sm font-semibold text-slate-200">Inspecting file schema & geometry...</p>
-              <p className="text-xs text-slate-500">Checking for ZIP bombs, CRS definitions, and attribute bounds</p>
+              <RefreshCw className="mx-auto h-8 w-8 text-blue-600 animate-spin" />
+              <p className="text-sm font-semibold text-slate-900 dark:text-white">Inspecting file schema and geometry...</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Validating coordinate boundaries and attribute fields</p>
             </div>
           )}
 
           {step === 'mapping' && (
             <div className="space-y-4">
-              <div className="p-3 rounded-xl bg-slate-800/60 border border-slate-700 text-xs flex items-center justify-between">
+              <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-xs flex items-center justify-between">
                 <div>
-                  <span className="text-slate-400">Detected Features: </span>
-                  <span className="font-bold text-white">{uploadResult?.feature_count || 'Parsed'}</span>
+                  <span className="text-slate-500 dark:text-slate-400">Detected Features: </span>
+                  <span className="font-bold text-slate-900 dark:text-white">{uploadResult?.feature_count || 'Parsed'}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400">Detected CRS: </span>
-                  <span className="font-bold text-emerald-400">{uploadResult?.source_crs_detected || 'EPSG:4326'}</span>
+                  <span className="text-slate-500 dark:text-slate-400">Detected CRS: </span>
+                  <span className="font-bold text-emerald-600 dark:text-emerald-400">{uploadResult?.source_crs_detected || 'EPSG:4326'}</span>
                 </div>
               </div>
 
               <div className="space-y-2">
-                <p className="text-xs font-semibold text-slate-300">Map Source Columns to Canonical Schema:</p>
+                <p className="text-xs font-semibold text-slate-800 dark:text-slate-200">
+                  Map File Columns to Land Record Fields:
+                </p>
                 <div className="max-h-56 overflow-y-auto space-y-2 pr-1">
                   {(uploadResult?.inferred_fields || []).map((col: string) => (
-                    <div key={col} className="flex items-center justify-between gap-3 p-2 rounded-lg bg-slate-800/40 border border-slate-700/60 text-xs">
-                      <span className="font-mono text-slate-300 truncate w-1/2">{col}</span>
+                    <div key={col} className="flex items-center justify-between gap-3 p-2 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/60 text-xs">
+                      <span className="font-mono text-slate-700 dark:text-slate-300 truncate w-1/2">{col}</span>
                       <select
                         value={fieldMapping[col] || ''}
                         onChange={(e) => setFieldMapping({ ...fieldMapping, [col]: e.target.value })}
-                        className="rounded-lg bg-slate-800 border border-slate-700 px-2.5 py-1 text-xs text-slate-200 focus:ring-1 focus:ring-brand-500 w-1/2"
+                        className="rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 px-2.5 py-1 text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-blue-500 w-1/2"
                       >
-                        <option value="">(Ignore / Raw Only)</option>
+                        <option value="">(Ignore / Not Mapped)</option>
                         <option value="parcel_code">parcel_code (Identifier)</option>
                         <option value="display_label">display_label (Title)</option>
                         <option value="land_use">land_use (Category)</option>
@@ -303,20 +313,20 @@ export const UploadModal: React.FC<UploadModalProps> = ({ isOpen, onClose, onSuc
                 </div>
               </div>
 
-              <div className="pt-2 flex justify-end gap-2">
+              <div className="pt-3 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={onClose}
-                  className="rounded-xl px-4 py-2 text-xs font-medium text-slate-400 hover:bg-slate-800"
+                  className="rounded-lg px-3.5 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={handleSaveMappingAndProcess}
                   disabled={loading}
-                  className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white shadow-lg hover:bg-emerald-500 disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 px-4 py-2 text-xs font-semibold text-white shadow-sm disabled:opacity-50 transition"
                 >
-                  {loading ? 'Processing PostGIS...' : 'Validate & Publish to PostGIS'}
+                  {loading ? 'Processing...' : 'Save & Publish to Database'}
                 </button>
               </div>
             </div>
@@ -324,14 +334,14 @@ export const UploadModal: React.FC<UploadModalProps> = ({ isOpen, onClose, onSuc
 
           {step === 'complete' && (
             <div className="py-8 text-center space-y-3">
-              <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-400" />
-              <h3 className="text-base font-bold text-white">Dataset Successfully Ingested</h3>
-              <p className="text-xs text-slate-400 max-w-sm mx-auto">
-                Features have been validated, reprojected, stored in PostGIS, and published to the interactive map.
+              <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-600 dark:text-emerald-400" />
+              <h3 className="text-base font-bold text-slate-900 dark:text-white">Dataset Successfully Uploaded</h3>
+              <p className="text-xs text-slate-600 dark:text-slate-400 max-w-sm mx-auto">
+                Features have been validated, stored in the database, and published to the land map.
               </p>
               <button
                 onClick={onClose}
-                className="mt-4 rounded-xl bg-brand-600 px-5 py-2 text-xs font-semibold text-white shadow hover:bg-brand-500"
+                className="mt-4 rounded-lg bg-blue-600 hover:bg-blue-700 px-4 py-2 text-xs font-semibold text-white shadow-sm transition"
               >
                 Close & View Dataset
               </button>
